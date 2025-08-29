@@ -1,0 +1,18 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-image">
+      <img src="logo.png" alt="Entreprise" />
+    </div>
+    <div class="login-form">
+      <h1>Bienvenue</h1>
+      <h2>Plateforme de gestion des PFE</h2>
+      <form (ngSubmit)="login()" autocomplete="off">
+        <input [(ngModel)]="email" name="email" placeholder="Email" type="email" required />
+        <input [(ngModel)]="password" name="password" placeholder="Mot de passe" type="password" required />
+        <button type="submit">Se connecter</button>
+        <p class="error" *ngIf="error">{{ error }}</p>
+      </form>
+      
+    </div>
+  </div>
+</div>

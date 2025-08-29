@@ -1,0 +1,32 @@
+
+<div class="progress-container">
+  <h3>Suivi de progression</h3>
+  <mat-progress-bar mode="determinate" [value]="proposal.progress"></mat-progress-bar>
+  <p>Progression: {{ proposal.progress }}%</p>
+
+  <table class="milestones-table">
+    <thead>
+      <tr>
+        <th>Étape du projet</th>
+        <th>Statut</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let milestone of proposal.milestones">
+        <td>{{ milestone.name }}</td>
+        <td>
+          <mat-icon [class]="milestone.status">{{ getStatusIcon(milestone.status) }}</mat-icon>
+        </td>
+        <td>
+          <button *ngIf="milestone.fileUrl" mat-icon-button (click)="downloadFile(milestone.fileUrl)">
+            <mat-icon>download</mat-icon>
+          </button>
+          <button *ngIf="milestone.status === 'pending'" mat-icon-button (click)="validateMilestone(milestone)">
+            <mat-icon>check</mat-icon>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

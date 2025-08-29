@@ -1,0 +1,110 @@
+<div class="upload-container">
+  <h2>Dépôt de documents</h2>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <mat-accordion class="docs-accordion" [ngClass]="{'disabled': !isProjectApproved}">
+    <!-- Cahier des charges -->
+    <mat-expansion-panel [disabled]="!isProjectApproved">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon>description</mat-icon>
+          Cahier des charges
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      
+      <div class="upload-section">
+        <input type="file" #chargeBookInput (change)="onFileSelected($event, 'chargeBook')" accept=".pdf,.doc,.docx" [disabled]="!isProjectApproved">
+        <button mat-raised-button color="primary" (click)="chargeBookInput.click()" [disabled]="!isProjectApproved">
+          <mat-icon>upload</mat-icon>
+          Sélectionner un fichier
+        </button>
+        <span class="file-name">{{ selectedFiles.chargeBook?.name || 'Aucun fichier sélectionné' }}</span>
+        <button mat-raised-button color="accent" [disabled]="!selectedFiles.chargeBook || !isProjectApproved" (click)="uploadFile('chargeBook')">
+          <mat-icon>cloud_upload</mat-icon>
+          Envoyer
+        </button>
+      </div>
+    </mat-expansion-panel>
+
+    <!-- Rapport -->
+    <mat-expansion-panel [disabled]="!isProjectApproved">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon>article</mat-icon>
+          Rapport
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      
+      <div class="upload-section">
+        <input type="file" #reportInput (change)="onFileSelected($event, 'report')" accept=".pdf,.doc,.docx" [disabled]="!isProjectApproved">
+        <button mat-raised-button color="primary" (click)="reportInput.click()" [disabled]="!isProjectApproved">
+          <mat-icon>upload</mat-icon>
+          Sélectionner un fichier
+        </button>
+        <span class="file-name">{{ selectedFiles.report?.name || 'Aucun fichier sélectionné' }}</span>
+        <button mat-raised-button color="accent" [disabled]="!selectedFiles.report || !isProjectApproved" (click)="uploadFile('report')">
+          <mat-icon>cloud_upload</mat-icon>
+          Envoyer
+        </button>
+      </div>
+    </mat-expansion-panel>
+
+    <!-- Présentation -->
+    <mat-expansion-panel [disabled]="!isProjectApproved">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon>slideshow</mat-icon>
+          Présentation
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      
+      <div class="upload-section">
+        <input type="file" #presentationInput (change)="onFileSelected($event, 'presentation')" accept=".ppt,.pptx,.pdf" [disabled]="!isProjectApproved">
+        <button mat-raised-button color="primary" (click)="presentationInput.click()" [disabled]="!isProjectApproved">
+          <mat-icon>upload</mat-icon>
+          Sélectionner un fichier
+        </button>
+        <span class="file-name">{{ selectedFiles.presentation?.name || 'Aucun fichier sélectionné' }}</span>
+        <button mat-raised-button color="accent" [disabled]="!selectedFiles.presentation || !isProjectApproved" (click)="uploadFile('presentation')">
+          <mat-icon>cloud_upload</mat-icon>
+          Envoyer
+        </button>
+      </div>
+    </mat-expansion-panel>
+
+    <!-- Vidéo démonstrative -->
+    <mat-expansion-panel [disabled]="!isProjectApproved">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon>videocam</mat-icon>
+          Vidéo démonstrative
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      
+      <div class="upload-section">
+        <input type="file" #videoInput (change)="onFileSelected($event, 'video')" accept=".mp4,.mov,.avi" [disabled]="!isProjectApproved">
+        <button mat-raised-button color="primary" (click)="videoInput.click()" [disabled]="!isProjectApproved">
+          <mat-icon>upload</mat-icon>
+          Sélectionner un fichier
+        </button>
+        <span class="file-name">{{ selectedFiles.video?.name || 'Aucun fichier sélectionné' }}</span>
+        <button mat-raised-button color="accent" [disabled]="!selectedFiles.video || !isProjectApproved" (click)="uploadFile('video')">
+          <mat-icon>cloud_upload</mat-icon>
+          Envoyer
+        </button>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <div class="upload-status">
+    <mat-progress-bar *ngIf="isUploading" mode="determinate" [value]="uploadProgress"></mat-progress-bar>
+    <div *ngIf="uploadMessage" class="message" [class.success]="uploadSuccess" [class.error]="!uploadSuccess">
+      <mat-icon>{{ uploadSuccess ? 'check_circle' : 'error' }}</mat-icon>
+      {{ uploadMessage }}
+    </div>
+  </div>
+  
+</div>

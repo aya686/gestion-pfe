@@ -1,0 +1,37 @@
+<div class="dialog-container">
+  <h2 mat-dialog-title>Affecter la proposition</h2>
+  
+  <mat-dialog-content>
+    <p><strong>Titre:</strong> {{ data.proposal.title }}</p>
+    
+    <div *ngIf="isLoading" class="loading">
+      <mat-spinner diameter="30"></mat-spinner>
+      <span>Chargement des étudiants...</span>
+    </div>
+    
+    <div *ngIf="!isLoading">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Sélectionner un étudiant</mat-label>
+        <mat-select [(ngModel)]="selectedStudentId">
+          <mat-option *ngFor="let student of students" [value]="student.id">
+            {{ student.firstName }} {{ student.lastName }} ({{ student.email }})
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      
+      <div *ngIf="students.length === 0" class="no-students">
+        <mat-icon>group_off</mat-icon>
+        <p>Aucun étudiant disponible</p>
+      </div>
+    </div>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Annuler</button>
+    <button mat-raised-button color="primary" 
+            (click)="onAssign()" 
+            [disabled]="!selectedStudentId || isLoading">
+      Affecter
+    </button>
+  </mat-dialog-actions>
+</div>

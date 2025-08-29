@@ -1,0 +1,13 @@
+.form-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+mat-dialog-content {
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+}
+
+mat-dialog-actions {
+  padding: 16px 24px !important;
+}

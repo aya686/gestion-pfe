@@ -1,0 +1,32 @@
+.full-width { width: 100%; margin-bottom: 10px; }
+.full-width { width: 100%; margin-bottom: 10px; }
+    .loading { display: flex; align-items: center; gap: 10px; padding: 10px; }
+    .no-students { padding: 10px; color: #666; text-align: center; }
+    .dialog-container {
+  min-width: 400px;
+}
+
+.full-width {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+}
+
+.no-students {
+  text-align: center;
+  padding: 24px;
+  color: #666;
+}
+
+.no-students mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+}

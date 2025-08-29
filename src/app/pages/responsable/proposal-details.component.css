@@ -1,0 +1,709 @@
+/* Container */
+.proposal-container {
+  background: var(--light);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+  margin: 32px auto;
+  max-width: 1200px;
+}
+
+/* Header */
+.header-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--gray);
+  padding-bottom: 16px;
+  margin-bottom: 32px;
+}
+
+.header-section h1 {
+  color: var(--primary);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.status-badge {
+  background: var(--info);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+/* Columns */
+.content-wrapper {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.left-column, .right-column {
+  flex: 1 1 350px;
+  min-width: 320px;
+}
+
+.card {
+  background: white;
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  padding: 24px;
+  transition: box-shadow 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 8px 32px rgba(60,72,88,0.16);
+}
+
+/* Progress bar */
+.progress-bar-background {
+  background: var(--gray);
+  border-radius: 10px;
+  height: 18px;
+  width: 100%;
+  margin: 8px 0;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.4s cubic-bezier(.4,0,.2,1);
+}
+
+/* Milestones */
+.milestones-table th {
+  background: var(--primary);
+  color: rgb(27, 18, 18);
+  font-weight: 600;
+  border-radius: 8px 8px 0 0;
+}
+
+.milestones-table td {
+  background: #c4c4c453;
+  border-bottom: 1px solid var(--gray);
+}
+
+.actions-cell button, .actions-cell a {
+  margin-right: 8px;
+  background: var(--light);
+  border-radius: 50%;
+  border: none;
+  transition: background 0.2s;
+}
+
+.actions-cell button:hover, .actions-cell a:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.milestone-feedback {
+  background: var(--light);
+  border-left: 4px solid var(--primary);
+  padding: 12px 18px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 8px;
+  font-size: 1rem;
+  color: var(--dark);
+}
+
+.feedback-row textarea {
+  border: 1px solid var(--gray);
+  border-radius: 8px;
+  padding: 8px;
+  width: 100%;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.save-btn {
+  background: var(--success);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.save-btn:hover {
+  background: var(--primary);
+}
+
+/* Status colors */
+.status-pending { color: var(--warning); }
+.status-approved { color: var(--success); }
+.status-rejected { color: var(--danger); }
+.status-completed { color: var(--primary); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .content-wrapper { flex-direction: column; }
+}
+
+/* proposal-details.component.css */
+.proposal-container {
+  padding: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.header-section {
+  margin-bottom: 24px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 16px;
+}
+
+.student-info {
+  color: #666;
+  margin: 8px 0;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.status-badge.pending { background-color: #fff3cd; color: #856404; }
+.status-badge.approved { background-color: #d4edda; color: #155724; }
+.status-badge.rejected { background-color: #f8d7da; color: #721c24; }
+.status-badge.assigned { background-color: #e2e3e5; color: #383d41; }
+.status-badge.completed { background-color: #d1ecf1; color: #0c5460; }
+
+.details-section {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.meta-info div {
+  margin-bottom: 12px;
+}
+
+.progress-section {
+  margin: 32px 0;
+}
+
+.milestones-table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+}
+
+.milestones-table th, .milestones-table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.milestones-table mat-icon {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.feedback-section {
+  background-color: #f8f9fa;
+  padding: 16px;
+  border-radius: 4px;
+  margin: 24px 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.completed { color: #28a745; }
+.pending { color: #ffc107; }
+.rejected { color: #dc3545; }
+.not_started { color: #6c757d; }
+.proposal-container {
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.header-section {
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
+.status-badge.pending {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.status-badge.approved {
+  background-color: #d4edda;
+  color: #155724;
+}
+.proposal-container {
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 4px;
+  margin: 10px 0;
+}
+
+.status-badge.pending {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.status-badge.approved {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.milestones-table {
+  width: 100%;
+  margin: 20px 0;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 8px;
+}
+
+.full-width {
+  width: 100%;
+  margin: 10px 0;
+}
+
+.milestone-feedback {
+  background: #f8f9fa;
+  padding: 8px 16px;
+  border-left: 4px solid #ffc107;
+  font-size: 14px;
+  color: #333;
+}
+/* Ajoutez d'autres styles selon vos besoins */
+/* proposal-details.component.css */
+.proposal-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.status-badge {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  background-color: #e0e0e0;
+}
+
+.status-badge.completed {
+  background-color: #4caf50;
+  color: white;
+}
+
+.status-badge.en-cours {
+  background-color: #2196f3;
+  color: white;
+}
+
+.status-badge.débuté {
+  background-color: #ff9800;
+  color: white;
+}
+
+.content-wrapper {
+  display: flex;
+  gap: 20px;
+}
+
+.left-column {
+  flex: 1;
+  min-width: 300px;
+}
+
+.right-column {
+  flex: 2;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.progress-bar-container {
+  margin-top: 15px;
+}
+
+.progress-bar-background {
+  background: #eee;
+  height: 20px;
+  border-radius: 10px;
+  width: 100%;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  background: #4caf50;
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.milestones-table-container {
+  overflow-x: auto;
+}
+
+.milestones-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.milestones-table th {
+  text-align: left;
+  padding: 12px;
+  background-color: #f5f5f5;
+  border-bottom: 2px solid #ddd;
+}
+
+.milestones-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.milestones-table tr:last-child td {
+  border-bottom: none;
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+.actions-cell button {
+  margin: 0 4px;
+}
+
+.status-pending {
+  color: #ff9800;
+}
+
+.status-approved {
+  color: #4caf50;
+}
+
+.status-rejected {
+  color: #f44336;
+}
+
+.status-completed {
+  color: #2196f3;
+}
+
+.milestone-feedback {
+  background-color: #f9f9f9;
+  padding: 15px;
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
+.milestone-feedback textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin: 8px 0;
+  resize: vertical;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background-color: #2196f3;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0d8bf2;
+}
+
+.schedule-btn {
+  background-color: #4caf50;
+  color: white;
+  margin-left: 10px;
+}
+
+.save-btn {
+  background-color: #2196f3;
+  color: white;
+}
+
+.date-input {
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.scheduled-date {
+  margin-left: 10px;
+  color: #4caf50;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .content-wrapper {
+    flex-direction: column;
+  }
+}
+/* proposal-details.component.css */
+/* ... styles existants ... */
+
+/* Styles pour la section vidéo */
+.video-section {
+  margin-bottom: 20px;
+}
+
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%; /* Ratio 16:9 */
+  height: 0;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.no-video {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #666;
+  text-align: center;
+}
+
+.no-video mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+}
+
+/* Styles pour la section présentation */
+.presentation-section {
+  margin-bottom: 20px;
+}
+
+.presentation-content {
+  margin-top: 15px;
+}
+
+.presentation-file {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+}
+
+.presentation-file mat-icon {
+  margin-right: 10px;
+  color: #f44336; /* Rouge pour PDF */
+}
+
+.presentation-file a {
+  color: #3f51b5;
+  text-decoration: none;
+  margin-right: 10px;
+}
+
+.presentation-file a:hover {
+  text-decoration: underline;
+}
+
+.no-presentation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #666;
+  text-align: center;
+}
+
+.no-presentation mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+  color: #2196F3; /* Bleu pour document */
+}
+/* proposal-details.component.css */
+/* ... styles existants ... */
+
+.defense-section {
+  margin-bottom: 20px;
+}
+
+.defense-date {
+  display: flex;
+  align-items: center;
+  margin: 15px 0;
+  font-size: 1.1em;
+}
+
+.defense-date mat-icon {
+  margin-right: 10px;
+  color: #3f51b5;
+}
+
+.defense-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.defense-actions .date-input {
+  flex-grow: 1;
+}
+
+.presentation-url-section {
+  margin-top: 10px;
+}
+
+.url-display {
+  display: flex;
+  align-items: center;
+}
+
+.url-display mat-icon {
+  margin-right: 5px;
+  color: #3f51b5;
+}
+
+.no-url {
+  color: #666;
+  font-style: italic;
+}
+.presentation-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.presentation-link a {
+  color: #3f51b5;
+  text-decoration: none;
+}
+
+.presentation-link a:hover {
+  text-decoration: underline;
+}
+
+.presentation-link button {
+  margin-left: 4px;
+}
+.document-section {
+  margin: 20px 0;
+}
+
+.document-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.document-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: #f5f5f5;
+  border-radius: 4px;
+}
+
+.document-item mat-icon {
+  color: #3f51b5;
+}
+.proposal-details-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.content {
+  padding: 20px;
+}
+
+.documents-section {
+  margin-top: 20px;
+}
+
+.document-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.feedback-section {
+  margin-top: 20px;
+}
+
+mat-form-field {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+button {
+  margin-right: 10px;
+}

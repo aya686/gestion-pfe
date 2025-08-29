@@ -1,0 +1,69 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Modifier le projet' : 'Nouveau projet' }}</h2>
+
+
+<mat-dialog-content>
+  <form [formGroup]="projectForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Titre du projet</mat-label>
+      <input matInput formControlName="title" required>
+      <mat-error *ngIf="projectForm.get('title')?.hasError('required')">
+        Le titre est obligatoire
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="4" required></textarea>
+      <mat-error *ngIf="projectForm.get('description')?.hasError('required')">
+        La description est obligatoire
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Technologies</mat-label>
+      <mat-select formControlName="technologies" multiple>
+        <mat-option *ngFor="let tech of technologies" [value]="tech">
+          {{ tech }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Domaine</mat-label>
+      <input matInput formControlName="domain">
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button (click)="onCancel()">Annuler</button>
+  
+  <!-- Boutons spécifiques pour l'édition -->
+  <ng-container *ngIf="isEditMode">
+    <button mat-button (click)="updateAsDraft()" *ngIf="projectForm.value.status === 'draft'">
+      Enregistrer comme brouillon
+    </button>
+    
+    <button mat-button color="primary" (click)="submitProject()" 
+            *ngIf="projectForm.value.status === 'draft'">
+      Soumettre le projet
+    </button>
+    
+    <button mat-button color="primary" (click)="onSubmit()" 
+            *ngIf="projectForm.value.status !== 'draft'">
+      Mettre à jour
+    </button>
+  </ng-container>
+  
+  
+  <!-- Boutons pour la création -->
+  <ng-container *ngIf="!isEditMode">
+    <button mat-button (click)="saveAsDraft()">
+      Enregistrer comme brouillon
+    </button>
+    
+    <button mat-button color="primary" (click)="submitProject()">
+      Soumettre
+    </button>
+  </ng-container>
+</mat-dialog-actions>

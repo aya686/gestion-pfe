@@ -1,0 +1,43 @@
+<h2 mat-dialog-title>Demander un sujet de PFE</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="requestForm">
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Titre du sujet souhaité</mat-label>
+      <input matInput formControlName="title" required>
+    </mat-form-field>
+    
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="4" required></textarea>
+    </mat-form-field>
+    
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Domaine de prédilection</mat-label>
+      <mat-select formControlName="domain">
+        <mat-option *ngFor="let domain of domains" [value]="domain">
+          {{ domain }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+    
+    <mat-form-field appearance="outline" class="form-field">
+      <mat-label>Technologies souhaitées</mat-label>
+      <mat-select formControlName="technologies" multiple>
+        <mat-option *ngFor="let tech of technologies" [value]="tech">
+          {{ tech }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Annuler</button>
+  <button mat-raised-button color="primary" 
+          [disabled]="requestForm.invalid || submitting"
+          (click)="submitRequest()">
+    <mat-icon>send</mat-icon>
+    Envoyer la demande
+  </button>
+</mat-dialog-actions>

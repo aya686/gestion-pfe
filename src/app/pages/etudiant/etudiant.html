@@ -1,0 +1,61 @@
+<mat-sidenav-container class="sidenav-container" autosize>
+  <mat-sidenav #sidenav mode="side" class="sidenav" fixedInViewport="true" [opened]="true">
+    <mat-nav-list class="menu-list">
+      <div class="sidenav-header">
+        <div class="student-profile">
+          <mat-icon class="student-avatar">account_circle</mat-icon>
+          <div class="student-info">
+            <span class="student-role">Alternant</span>
+            <div *ngIf="currentUser">
+  {{ currentUser.firstName }} {{ currentUser.lastName }}
+</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="menu-section-title">Navigation</div>
+      
+      <mat-list-item routerLink="/alternant/projects" routerLinkActive="active">
+  <mat-icon matListItemIcon class="menu-icon">folder</mat-icon>
+  <span matListItemTitle class="menu-text">Mes Projets</span>
+  
+</mat-list-item>
+<mat-list-item routerLink="/alternant/available-proposals" routerLinkActive="active">
+        <mat-icon>list_alt</mat-icon>
+        Propositions disponibles
+  </mat-list-item>
+      
+      
+      <mat-list-item (click)="logout()" class="logout-item">
+        <mat-icon matListItemIcon class="menu-icon">logout</mat-icon>
+        <span matListItemTitle class="menu-text">Déconnexion</span>
+      </mat-list-item>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="main-content">
+    <mat-toolbar class="dashboard-header">
+      <div class="header-content">
+        <button mat-icon-button class="menu-button" (click)="sidenav.toggle()">
+          <mat-icon>menu</mat-icon>
+        </button>
+        
+        <div class="company-logo">
+          <img src="logo2.png" alt="Logo Entreprise" class="logo-image">
+        </div>
+        
+        <div class="spacer"></div>
+        
+        <div class="quick-actions">
+          <button mat-icon-button matTooltip="Notifications">
+            <mat-icon [matBadge]="notificationsCount" matBadgeColor="warn">notifications</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-toolbar>
+
+    <div class="dashboard-container">
+       <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,19 @@
+.request-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+    }
+    .student-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .request-actions button {
+      margin-left: 5px;
+    }
+    .no-requests {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }

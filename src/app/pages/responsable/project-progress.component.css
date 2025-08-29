@@ -1,0 +1,35 @@
+/* project-progress.component.css */
+.progress-container {
+  padding: 20px;
+  margin-top: 20px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+
+.milestones-table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+.milestones-table th, .milestones-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.milestones-table mat-icon {
+  vertical-align: middle;
+}
+
+.completed { color: green; }
+.pending { color: orange; }
+.rejected { color: red; }
+.not_started { color: grey; }
+
+.feedback-section {
+  margin-top: 20px;
+  padding: 15px;
+  background: #fff8e1;
+  border-radius: 4px;
+}

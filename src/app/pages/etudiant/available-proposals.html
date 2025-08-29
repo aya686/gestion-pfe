@@ -1,0 +1,67 @@
+<div class="proposals-container">
+  <h2>Propositions disponibles</h2>
+  
+  <div *ngIf="proposals.length === 0" class="no-proposals">
+    <p>Aucune proposition disponible pour le moment.</p>
+  </div>
+  
+  <div *ngFor="let proposal of proposals" class="proposal-card">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>{{ proposal.title }}</mat-card-title>
+        <mat-card-subtitle>
+          Domaine: {{ proposal.domain || 'Non spécifié' }}
+          <span class="request-status" [ngClass]="getRequestStatus(proposal)">
+            {{ getStatusText(proposal) }}
+          </span>
+        </mat-card-subtitle>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <p>{{ proposal.description }}</p>
+        
+        <div *ngIf="proposal.technologies && proposal.technologies.length > 0" class="technologies">
+          <strong>Technologies:</strong> 
+          <span *ngFor="let tech of proposal.technologies" class="tech-tag">{{ tech }}</span>
+        </div>
+
+        <!-- Message de refus -->
+        <div *ngIf="getRequestStatus(proposal) === 'refused'" class="rejected-message">
+          <mat-icon color="warn">cancel</mat-icon>
+          Votre demande a été refusée pour ce projet
+        </div>
+
+        <!-- Message d'occupation -->
+        <div *ngIf="getRequestStatus(proposal) === 'occupied'" class="occupied-message">
+          <mat-icon>schedule</mat-icon>
+          Une demande est déjà en cours pour ce projet
+        </div>
+      </mat-card-content>
+      
+      <mat-card-actions align="end">
+        <!-- Bouton Demander -->
+        <button *ngIf="getRequestStatus(proposal) === 'available'" 
+                mat-raised-button color="primary" 
+                (click)="requestProposal(proposal.id!)" 
+                [disabled]="isRequesting">
+          <mat-icon>work</mat-icon>
+          {{ isRequesting ? 'Traitement...' : 'Je veux travailler sur ce sujet' }}
+        </button>
+
+        <!-- Bouton Annuler -->
+        <button *ngIf="getRequestStatus(proposal) === 'pending'" 
+                mat-raised-button color="warn" 
+                (click)="cancelRequest(proposal.id!)">
+          <mat-icon>cancel</mat-icon>
+          Annuler la demande
+        </button>
+
+        <!-- Statut en attente -->
+        <div *ngIf="getRequestStatus(proposal) === 'pending'" class="pending-status">
+          <mat-icon>schedule</mat-icon>
+          En attente d'acceptation
+        </div>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

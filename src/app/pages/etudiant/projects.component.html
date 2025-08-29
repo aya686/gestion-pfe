@@ -1,0 +1,67 @@
+<div class="project-management-container">
+  <h2>Mes Projets</h2>
+
+  <div class="actions">
+    <button mat-raised-button color="primary" (click)="openAddProjectDialog()">
+      <mat-icon>add</mat-icon> Créer un nouveau projet
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="hasProjects" class="projects-grid">
+    <mat-card *ngFor="let project of items" class="project-card">
+      <mat-card-header>
+        <mat-card-title>{{ project.title }}</mat-card-title>
+        <mat-card-subtitle>Statut: {{ getStatusLabel(project.status) }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>{{ project.description }}</p>
+        <p *ngIf="project.technologies?.length">
+          <strong>Technologies:</strong>
+          <div class="chip-container">
+            <span class="chip" *ngFor="let tech of project.technologies">{{ tech }}</span>
+          </div>
+     
+        <p *ngIf="project.domain"><strong>Domaine:</strong> {{ project.domain }}</p>
+        <p><strong>Date de création:</strong> {{ formatDate(project.createdAt) | date:'dd/MM/yyyy' }}</p>
+        <p *ngIf="project.defenseDate"><strong>Date de soutenance:</strong> {{ formatDate(project.defenseDate) | date:'dd/MM/yyyy' }}</p>
+        <div *ngIf="project.milestones?.length" class="milestones">
+          <h4>Jalons</h4>
+          <div *ngFor="let milestone of project.milestones" class="milestone">
+            <mat-icon>{{ getMilestoneIcon(milestone.name) }}</mat-icon>
+            {{ milestone.name }}: {{ milestone.status }}
+          </div>
+        </div>
+        <div *ngIf="hasDocuments(project)" class="documents">
+          <h4>Documents</h4>
+          <div *ngFor="let doc of project.documents" class="document">
+            <mat-icon>{{ getMilestoneIcon(doc.type) }}</mat-icon>
+            {{ doc.type }}: <a (click)="viewDocument(doc.url)">Voir</a>
+          </div>
+        </div>
+      </mat-card-content>
+     <mat-card-actions>
+  <button mat-button color="primary" (click)="editProject(project)"
+          *ngIf="canEdit(project) && isOwner(project)">
+    <mat-icon>edit</mat-icon> Modifier
+  </button>
+  <button mat-button color="warn" (click)="confirmDelete(project)" 
+          *ngIf="canDelete(project) && isOwner(project)">
+    <mat-icon>delete</mat-icon> Supprimer
+  </button>
+  <button mat-button color="accent" (click)="navigateToUpload(project)"
+          [disabled]="!canUploadDocuments(project)"
+          matTooltip="Téléverser des documents pour ce projet">
+    <mat-icon>cloud_upload</mat-icon> Téléverser Documents
+  </button>
+</mat-card-actions>
+    </mat-card>
+  </div>
+</div>

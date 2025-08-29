@@ -1,0 +1,220 @@
+<!-- proposal-details.component.html -->
+<div class="proposal-container" *ngIf="proposal">
+  <!-- Header Section -->
+  <div class="header-section">
+    <h1>{{ proposal.title || 'Chargement...' }}</h1>
+    <div class="status-badge" [ngClass]="getGlobalStatus(proposal.progress || 0).toLowerCase()">
+      Statut: {{ getGlobalStatus(proposal.progress || 0) }}
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content-wrapper">
+    <!-- Left Column - Description and Progress -->
+    <div class="left-column">
+      <div class="description card">
+        <h3>Description du projet</h3>
+        <p>{{ proposal.description || 'Aucune description fournie' }}</p>
+      </div>
+       <div class="defense-section card" *ngIf="proposal.defenseDate">
+        <h3>Date de soutenance</h3>
+        <div class="defense-date">
+          <mat-icon>event</mat-icon>
+          <span>{{ formatDate(proposal.defenseDate) }}</span>
+        </div>
+        <div class="defense-actions">
+          <input type="date" [(ngModel)]="newDefenseDate" class="date-input">
+          <button mat-raised-button color="primary" (click)="updateDefenseDate()">
+            Modifier la date
+          </button>
+        </div>
+      </div>
+    </div>
+      <!-- Nouvelle section pour la vidéo démonstrative -->
+      <div class="video-section card">
+        <h3>Vidéo démonstrative</h3>
+        <div class="video-container">
+          <iframe *ngIf="proposal.videoUrl" 
+                  [src]="getSafeVideoUrl(proposal.videoUrl)" 
+                  frameborder="0" 
+                  allowfullscreen></iframe>
+          <div *ngIf="!proposal.videoUrl" class="no-video">
+            <mat-icon>videocam_off</mat-icon>
+            <p>Aucune vidéo disponible</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-section card">
+        <h3>Suivi de progression</h3>
+        <div class="progress-bar-container">
+          <label>Progression: {{ proposal.progress || 0 }}%</label>
+          <div class="progress-bar-background">
+            <div class="progress-bar-fill" [style.width.%]="proposal.progress || 0"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+ <div class="right-column">
+      <!-- Nouvelle section pour la présentation -->
+      <div class="presentation-section card">
+        <h3>Présentation du projet</h3>
+        <div class="presentation-content">
+          <div *ngIf="proposal.presentationUrl" class="presentation-file">
+            <mat-icon>picture_as_pdf</mat-icon>
+            <a [href]="proposal.presentationUrl" target="_blank" download>
+              Télécharger la présentation
+            </a>
+            <button mat-icon-button (click)="previewPresentation(proposal.presentationUrl)">
+              <mat-icon>visibility</mat-icon>
+            </button>
+          </div>
+          <div *ngIf="!proposal.presentationUrl" class="no-presentation">
+            <mat-icon>insert_drive_file</mat-icon>
+            <p>Aucun fichier de présentation disponible</p>
+          </div>
+        </div>
+      </div>
+
+    <!-- Right Column - Milestones -->
+    <div class="right-column">
+      <div class="milestones-section card">
+        <h3>Étapes du projet</h3>
+        <div class="milestones-table-container">
+          <table class="milestones-table">
+            <thead>
+              <tr>
+                <th>Étape</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngFor="let milestone of proposal.milestones">
+                <!-- Milestone Row -->
+                <tr>
+                  <td>{{ milestone.name === 'Soutenance' ? 'présentation de soutenance' : milestone.name }}</td>
+                  <td>
+                    <span [ngClass]="'status-' + milestone.status">
+                      <mat-icon *ngIf="milestone.status === 'approved'">check_circle</mat-icon>
+                      <mat-icon *ngIf="milestone.status === 'pending'">pending</mat-icon>
+                      <mat-icon *ngIf="milestone.status === 'rejected'">cancel</mat-icon>
+                      <mat-icon *ngIf="milestone.status === 'completed'">done_all</mat-icon>
+                      {{ getStatusLabel(milestone.status) }}
+                    </span>
+                    
+                    <!-- Defense Date Section -->
+                   <div *ngIf="milestone.name === 'Soutenance' && milestone.soutenancePresentationUrl" class="presentation-link">
+  <mat-icon>link</mat-icon>
+  <a [href]="milestone.soutenancePresentationUrl" target="_blank" (click)="openFile($event, milestone.soutenancePresentationUrl)">
+    Ouvrir la présentation
+  </a>
+  <button mat-icon-button (click)="downloadFile(milestone.soutenancePresentationUrl, 'presentation_soutenance')">
+    <mat-icon>download</mat-icon>
+  </button>
+</div>
+                  </td>
+                  <td class="actions-cell">
+                    <button mat-icon-button *ngIf="milestone.fileUrl" (click)="downloadDocument(milestone.fileUrl)">
+                      <mat-icon>download</mat-icon>
+                    </button>
+                    <button mat-icon-button (click)="setSelectedMilestone(milestone)">
+                      <mat-icon>comment</mat-icon>
+                    </button>
+                    <button mat-icon-button *ngIf="milestone.status === 'pending'" (click)="validateMilestone(milestone)">
+                      <mat-icon>check</mat-icon>
+                    </button>
+                    <button mat-icon-button *ngIf="milestone.status === 'approved'" (click)="rejectMilestone(milestone)">
+                      <mat-icon>close</mat-icon>
+                    </button>
+                    <button mat-icon-button *ngIf="milestone.status === 'rejected'" (click)="validateMilestone(milestone)">
+                      <mat-icon>refresh</mat-icon>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Feedback Section -->
+                <tr *ngIf="selectedMilestone === milestone" class="feedback-row">
+                  <td colspan="3">
+                    <div class="milestone-feedback">
+                      <strong>Feedback pour {{ selectedMilestone.name }}</strong>
+                      <textarea [(ngModel)]="newFeedback" rows="2" placeholder="Ajouter un commentaire..."></textarea>
+                      <button class="btn save-btn" (click)="saveFeedback(milestone)">
+                        Enregistrer
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Existing Feedback -->
+                <tr *ngIf="milestone.feedback && selectedMilestone !== milestone" class="existing-feedback-row">
+                  <td colspan="3">
+                    <div class="milestone-feedback">
+                      <strong>Commentaire du responsable :</strong>
+                      <p>{{ milestone.feedback }}</p>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Document section -->
+<mat-card class="document-section">
+  <mat-card-header>
+    <mat-card-title>Documents du projet</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <div class="document-list">
+      <!-- Cahier des charges -->
+      <div class="document-item" *ngIf="hasDocument('chargeBook')">
+        <mat-icon>description</mat-icon>
+        <span>{{ getDocumentName('chargeBook') }}</span>
+        <button mat-icon-button (click)="downloadDocument(getDocumentUrl('chargeBook'), getDocumentName('chargeBook'))">
+          <mat-icon>download</mat-icon>
+        </button>
+      </div>
+
+      <!-- Rapport -->
+      <div class="document-item" *ngIf="hasDocument('report')">
+        <mat-icon>article</mat-icon>
+        <span>{{ getDocumentName('report') }}</span>
+        <button mat-icon-button (click)="downloadDocument(getDocumentUrl('report'), getDocumentName('report'))">
+          <mat-icon>download</mat-icon>
+        </button>
+      </div>
+
+      <!-- Présentation -->
+      <div class="document-item" *ngIf="hasDocument('presentation')">
+        <mat-icon>slideshow</mat-icon>
+        <span>{{ getDocumentName('presentation') }}</span>
+        <button mat-icon-button (click)="previewPresentation(getDocumentUrl('presentation'))">
+          <mat-icon>visibility</mat-icon>
+        </button>
+        <button mat-icon-button (click)="downloadDocument(getDocumentUrl('presentation'), getDocumentName('presentation'))">
+          <mat-icon>download</mat-icon>
+        </button>
+      </div>
+
+      <!-- Vidéo -->
+      <div class="document-item" *ngIf="hasDocument('video')">
+        <mat-icon>videocam</mat-icon>
+        <span>{{ getDocumentName('video') }}</span>
+        <button mat-icon-button (click)="previewVideo(getDocumentUrl('video'))">
+          <mat-icon>play_circle</mat-icon>
+        </button>
+        <button mat-icon-button (click)="downloadDocument(getDocumentUrl('video'), getDocumentName('video'))">
+          <mat-icon>download</mat-icon>
+        </button>
+      </div>
+
+      <div *ngIf="!hasDocument('chargeBook') && !hasDocument('report') && !hasDocument('presentation') && !hasDocument('video')">
+        <p>Aucun document disponible pour ce projet.</p>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>
